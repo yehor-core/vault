@@ -11,7 +11,7 @@ export default defineConfig({
       command: 'npx vite demo --port 5174 --strictPort',
       url: origin,
     },
-    // The production build under the GitHub Pages base path, for test/e2e/pages.spec.ts (D-93).
+    // The production build, as the server serves it, for test/e2e/pages.spec.ts (D-93).
     {
       command: `npm run build:demo && npm run preview:demo -- --port ${new URL(PUBLISHED_DEMO_URL).port} --strictPort`,
       url: PUBLISHED_DEMO_URL,

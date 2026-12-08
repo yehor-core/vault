@@ -1,0 +1,7 @@
+# Site block for the server's shared Caddy (deploy/proxy/Caddyfile in competitor-pulse, /opt/proxy on the server).
+# Add it to that Caddyfile, then reload: `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+
+vault.yehor-core.de {
+	# Vault demo: a static page served by nginx in the `demo` container.
+	reverse_proxy vault:80
+}

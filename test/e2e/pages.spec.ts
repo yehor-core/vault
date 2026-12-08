@@ -4,7 +4,7 @@ import { fromHex, PUBLISHED_DEMO_URL } from './contexts.ts';
 import { openWithAuthenticator, shownAssertion, verifiesOutsideVault } from './passkeys.ts';
 
 // The one smoke test of the published demo (D-93): the production build differs from the dev server only in
-// bundling and asset paths under the base path, so the rest of the demo suite stays on the dev server.
+// bundling and asset paths, so the rest of the demo suite stays on the dev server.
 
 /** Generates a key of `type` in the page, signs `message` with it, and returns its listed row's public key. */
 async function generateAndSign(page: Page, type: string, message: string): Promise<Uint8Array<ArrayBuffer>> {
@@ -20,7 +20,7 @@ async function generateAndSign(page: Page, type: string, message: string): Promi
   return fromHex(await rows.getAttribute('data-public-key'));
 }
 
-test('the published demo build, under the Pages base path, signs with an ed25519 key and a passkey key, both verifying outside the browser, and exposes no Vault global', async ({
+test('the published demo build signs with an ed25519 key and a passkey key, both verifying outside the browser, and exposes no Vault global', async ({
   browser,
   browserName,
 }) => {
