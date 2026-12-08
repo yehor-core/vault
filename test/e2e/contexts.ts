@@ -7,10 +7,10 @@ import { webcrypto } from 'node:crypto';
 export const DEMO_SCOPE = 'demo';
 
 /**
- * The production build of the demo, served by `vite preview` under the GitHub Pages base path (D-93); localhost,
+ * The production build of the demo, served by `vite preview` (D-93, D-100); localhost,
  * as the dev demo, so the passkey helpers' relying-party id holds for both.
  */
-export const PUBLISHED_DEMO_URL = 'http://localhost:5175/vault/';
+export const PUBLISHED_DEMO_URL = 'http://localhost:5175/';
 
 /** The bytes of a hex string the demo writes into a data attribute; a missing attribute fails the test. */
 export function fromHex(hex: string | null): Uint8Array<ArrayBuffer> {

@@ -1,0 +1,15 @@
+# Production: `docker compose up -d --build` on the server (README, Deployment).
+# Nothing here publishes a port: the shared Caddy proxy on the server owns 80 and 443 and reaches the demo over the
+# external `proxy` network by the alias `vault`. That proxy must be running first; it creates the network.
+services:
+  demo:
+    build: .
+    restart: unless-stopped
+    networks:
+      proxy:
+        aliases:
+          - vault
+
+networks:
+  proxy:
+    external: true

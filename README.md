@@ -4,7 +4,7 @@ A browser-native private-key store on top of IndexedDB: ed25519, secp256k1 and p
 
 ## Demo
 
-Live at https://yehor-core.github.io/vault/ (`.github/workflows/pages.yml` deploys it on every push to `main`); `npm run demo` serves the same page locally. In one fixed scope, `demo`, it generates keys of each type, adds an existing passkey, lists, signs and verifies each signature outside Vault, deletes, protects, unlocks, locks and wipes, and shows `vault.state()`. Passkeys made on the Pages demo and on localhost are different credentials (relying-party ids `yehor-core.github.io` and `localhost`).
+Live at https://vault.yehor-core.de/ (see [Deployment](#deployment)); `npm run demo` serves the same page locally. In one fixed scope, `demo`, it generates keys of each type, adds an existing passkey, lists, signs and verifies each signature outside Vault, deletes, protects, unlocks, locks and wipes, and shows `vault.state()`. Passkeys made on the live demo and on localhost are different credentials (relying-party ids `vault.yehor-core.de` and `localhost`); passkeys made on the former GitHub Pages demo (`yehor-core.github.io`) work on neither.
 
 ### Signing with a passkey key in a fresh profile
 
@@ -31,11 +31,23 @@ npx playwright install --with-deps chromium firefox webkit   # --with-deps insta
 |---|---|
 | `npm run build` | Compiles the library to `dist/` (ES modules and `.d.ts`) |
 | `npm run demo` | Serves the demo at http://localhost:5173 |
-| `npm run build:demo`, `npm run preview:demo` | Builds the published demo into `demo-dist/` under `/vault/`, and serves it at http://localhost:4173/vault/ |
+| `npm run build:demo`, `npm run preview:demo` | Builds the published demo into `demo-dist/`, and serves it at http://localhost:4173 |
 | `npm test` | Script tests, then unit tests in Chromium, Firefox and WebKit, then e2e |
 | `npm run test:unit`, `test:e2e`, `test:scripts` | One suite: Vitest Browser Mode in the three engines (`test/unit`); Playwright against the demo in the three engines, plus a smoke test of the production build (`test/e2e`); Node tests of the repository's scripts |
 | `npx vitest run <file> -t '<name>' --project chromium` | One unit test in one engine |
 | `npm run typecheck`, `lint`, `format:check`, `check:refs`, `check:casts`, `check:decisions` | The checks CI runs; `check:refs` fails if a test or code name cited in DESIGN.md or README.md doesn't exist |
+
+## Deployment
+
+The demo runs on a VPS with Docker Compose (D-100): `Dockerfile` builds it and serves `demo-dist/` with nginx (`deploy/nginx.conf`). HTTPS comes from the server's shared Caddy (the one from competitor-pulse, `deploy/proxy/` there, `/opt/proxy` on the server): it owns ports 80 and 443 and reaches this project over the external Docker network `proxy` by the alias `vault`. This project publishes no ports.
+
+1. **Server.** Docker Engine with the Compose plugin, and the shared proxy running, because it creates the `proxy` network.
+2. **DNS.** `A vault.yehor-core.de` pointing at the server.
+3. **Proxy.** Add the site block from [`deploy/Caddyfile.snippet`](deploy/Caddyfile.snippet) to the proxy's `Caddyfile`, then reload it in its directory: `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`. Caddy requests the certificate on the first request to the hostname.
+4. **Code.** `git clone <repository url> vault && cd vault`.
+5. **Start.** `docker compose up -d --build`. To deploy a new version: `git pull && docker compose up -d --build`.
+
+The former address, https://yehor-core.github.io/vault/, is a page on GitHub Pages that sends visitors to the new one (`.github/workflows/pages.yml`, `deploy/pages-redirect/`).
 
 ## Browser support
 

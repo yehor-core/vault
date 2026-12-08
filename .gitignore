@@ -7,7 +7,7 @@ node_modules/
 # Library build output (npm run build)
 dist/
 
-# Published demo build (npm run build:demo), deployed to GitHub Pages
+# Published demo build (npm run build:demo), served on the server (D-100)
 demo-dist/
 
 # Test artifacts (Playwright results, Vitest failure screenshots)
